@@ -119,7 +119,7 @@ app.controller("gestione_utenti", function ($scope, $http, $rootScope) {
 	$scope.insert_utente = function (utente, del) {
 		$rootScope.pl_loading = true;
 
-		if (utente.mail && utente.password) {
+		if (utente && utente.mail) {
 			$http({
 				method: "POST",
 				url: url + 'ajax/insert_utente.php',

@@ -52,7 +52,7 @@ CREATE TABLE `utenti` (
   `livellofine` int NOT NULL,
   `mail` varchar(50) CHARACTER SET latin1 COLLATE latin1_general_ci NOT NULL,
   `password` varchar(50) NOT NULL,
-  `admin` int DEFAULT '0',
+  `admin` int NOT NULL DEFAULT '0',
   `count_login` int NOT NULL DEFAULT '0'
 ) ENGINE=MyISAM DEFAULT CHARSET=latin1;
 
