@@ -1,111 +1,128 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width">
-        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
-        <title>Sarabanda Latina</title>
 
-        <!-- Angular Material requires Angular.js Libraries -->
-        <script src="lib/angular-1.6.6/angular.min.js"></script>
-        <script src="lib/angular-1.6.6/angular-animate.min.js"></script>
-        <script src="lib/angular-1.6.6/angular-aria.min.js"></script>
-        <script src="lib/angular-1.6.6/angular-messages.min.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <title>Sarabanda Latina</title>
 
-        <!-- Angular Material Library -->
-        <script src="lib/angular-material-1.1.5/angular-material.min.js"></script>
-        <link rel="stylesheet" href="lib/angular-material-1.1.5/angular-material.min.css">
+    <!-- Angular Material requires Angular.js Libraries -->
+    <script src="lib/angular-1.6.6/angular.min.js"></script>
+    <script src="lib/angular-1.6.6/angular-animate.min.js"></script>
+    <script src="lib/angular-1.6.6/angular-aria.min.js"></script>
+    <script src="lib/angular-1.6.6/angular-messages.min.js"></script>
 
-        <script src="lib/ngStorage/ngStorage.min.js"></script>
-    </head>
+    <!-- Angular Material Library -->
+    <script src="lib/angular-material-1.1.5/angular-material.min.js"></script>
+    <link rel="stylesheet" href="lib/angular-material-1.1.5/angular-material.min.css">
 
-    <body ng-app="sarabandalatina" ng-controller="start" ng-cloak>
-        
-        <ng-include src="'menu.html'" ng-cloak></ng-include>
-        
-        <!-- inizio contenuto pagina -->
-        <section ng-if="utente" ng-controller="gestione_utenti" ng-init="select_utenti()">
-            <md-content>
-                <div id="gestione_utenti" ng-if="utente.admin == 1">
-                    <h3 class="md-headline">Gestione utenti</h3>
+    <script src="lib/ngStorage/ngStorage.min.js"></script>
+</head>
 
-                    <div layout-padding>
+<body ng-app="sarabandalatina" ng-controller="start" ng-cloak>
 
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th ng-click="sortType = 'matricola'; sortReverse = !sortReverse">
-                                    	Mail
-        								<span class="sortorder" ng-show="sortType === 'matricola'" ng-class="{reverse: sortReverse}"></span>
-                        			</th>
-                                    <th ng-click="sortType = 'password'; sortReverse = !sortReverse">
-                                    	Password
-        								<span class="sortorder" ng-show="sortType === 'password'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'livelloinizio'; sortReverse = !sortReverse">
-                                        Inizio
-                                        <span class="sortorder" ng-show="sortType === 'livelloinizio'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'livellofine'; sortReverse = !sortReverse">
-                                        Fine
-                                        <span class="sortorder" ng-show="sortType === 'livellofine'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'nome'; sortReverse = !sortReverse">
-                                        Nome
-                                        <span class="sortorder" ng-show="sortType === 'nome'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'cognome'; sortReverse = !sortReverse">
-                                        Cognome
-                                        <span class="sortorder" ng-show="sortType === 'cognome'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'count_login'; sortReverse = !sortReverse">
-                                        Numero accessi
-                                        <span class="sortorder" ng-show="sortType === 'count_login'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td><input type="mail" ng-model="utente_new.mail"/></td>
-                                    <td><input type="text" ng-model="utente_new.password"/></td>
-                                    <td><input type="number" ng-model="utente_new.livelloinizio"/></td>
-                                    <td><input type="number" ng-model="utente_new.livellofine"/></td>
-                                    <td><input type="text" ng-model="utente_new.nome"/></td>
-                                    <td><input type="text" ng-model="utente_new.cognome"/></td>
-                                    <td><input type="number" ng-model="utente_new.count_login"/></td>
-                                    <td><md-button ng-click="insert_utente(utente_new, false)">Aggiungi</md-button></td>
-                                </tr>
-                                <tr ng-repeat="utente in utenti | orderBy:sortType:sortReverse">
-                                    <td>{{utente.mail}}</td>
-                                    <td><input type="text" ng-model="utente.password"/></td>
-                                    <td><input type="number" ng-model="utente.livelloinizio"/></td>
-                                    <td><input type="number" ng-model="utente.livellofine"/></td>
-                                    <td><input type="text" ng-model="utente.nome"/></td>
-                                    <td><input type="text" ng-model="utente.cognome"/></td>
-                                    <td><input type="number" ng-model="utente.count_login"/></td>
-                                    <td><md-button ng-click="insert_utente(utente)">Salva</md-button></td>
-                                    <td><md-button ng-click="insert_utente(utente, true)">Elimina</md-button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+    <ng-include src="'menu.html'" ng-cloak></ng-include>
+
+    <!-- inizio contenuto pagina -->
+    <section ng-if="utente" ng-controller="gestione_utenti" ng-init="select_utenti()">
+        <md-content layout-padding class="overflow-initial">
+            <div id="gestione_utenti" ng-if="utente.admin == 1">
+                <h3 class="md-headline">Gestione utenti</h3>
+
+                <div>
+                    <md-input-container class="md-block" flex-gt-sm id="search-container">
+                        <label for="search">Cerca</label>
+                        <input id="search" type="search" ng-model="search" name="search">
+                    </md-input-container>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th ng-click="toggleSort('mail')">
+                                    Mail
+                                    <span class="sortorder" ng-show="isSorted('mail')"
+                                        ng-class="{reverse: isReverse('mail')}">{{ getSortIndex('mail') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('password')">
+                                    Password
+                                    <span class="sortorder" ng-show="isSorted('password')"
+                                        ng-class="{reverse: isReverse('password')}">{{ getSortIndex('password') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('livelloinizio')">
+                                    Inizio
+                                    <span class="sortorder" ng-show="isSorted('livelloinizio')"
+                                        ng-class="{reverse: isReverse('livelloinizio')}">{{ getSortIndex('livelloinizio') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('livellofine')">
+                                    Fine
+                                    <span class="sortorder" ng-show="isSorted('livellofine')"
+                                        ng-class="{reverse: isReverse('livellofine')}">{{ getSortIndex('livellofine') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('nome')">
+                                    Nome
+                                    <span class="sortorder" ng-show="isSorted('nome')"
+                                        ng-class="{reverse: isReverse('nome')}">{{ getSortIndex('nome') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('cognome')">
+                                    Cognome
+                                    <span class="sortorder" ng-show="isSorted('cognome')"
+                                        ng-class="{reverse: isReverse('cognome')}">{{ getSortIndex('cognome') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('count_login')">
+                                    Numero accessi
+                                    <span class="sortorder" ng-show="isSorted('count_login')"
+                                        ng-class="{reverse: isReverse('count_login')}">{{ getSortIndex('count_login') }}</span>
+                                </th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td><input type="mail" ng-model="utente_new.mail" /></td>
+                                <td><input type="text" ng-model="utente_new.password" /></td>
+                                <td><input type="number" ng-model="utente_new.livelloinizio" /></td>
+                                <td><input type="number" ng-model="utente_new.livellofine" /></td>
+                                <td><input type="text" ng-model="utente_new.nome" /></td>
+                                <td><input type="text" ng-model="utente_new.cognome" /></td>
+                                <td><input type="number" ng-model="utente_new.count_login" /></td>
+                                <td><md-button ng-click="insert_utente(utente_new, false)">Aggiungi</md-button></td>
+                                <td></td>
+                            </tr>
+                            <tr ng-repeat="utente in sortedUtenti | filter:search">
+                                <td>{{utente.mail}}</td>
+                                <td><input type="text" ng-model="utente.password" /></td>
+                                <td><input type="number" ng-model="utente.livelloinizio" /></td>
+                                <td><input type="number" ng-model="utente.livellofine" /></td>
+                                <td><input type="text" ng-model="utente.nome" /></td>
+                                <td><input type="text" ng-model="utente.cognome" /></td>
+                                <td><input type="number" ng-model="utente.count_login" /></td>
+                                <td><md-button ng-click="insert_utente(utente)">Salva</md-button></td>
+                                <td><md-button ng-click="insert_utente(utente, true)">Elimina</md-button></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                
-            </md-content>
-        </section>
+            </div>
 
-        <section ng-if="login_controlla_completed && !utente">
-            <h3 class="md-headline">Sessione scaduta. 
-            <br/><a href="index.html">Effettuare il Login</a></h3>
-        </section>
+        </md-content>
+    </section>
 
-
-        <div id='loader' ng-show="pl_loading">
-            <md-progress-circular md-mode="indeterminate" ></md-progress-circular>
-        </div>
+    <section ng-if="login_controlla_completed && !utente">
+        <h3 class="md-headline">Sessione scaduta.
+            <br /><a href="index.html">Effettuare il Login</a>
+        </h3>
+    </section>
 
 
-    </body>
+    <div id='loader' ng-show="pl_loading">
+        <md-progress-circular md-mode="indeterminate"></md-progress-circular>
+    </div>
+
+
+</body>
+
 </html>
 
 <script type="text/javascript" src="config/config.js"></script>

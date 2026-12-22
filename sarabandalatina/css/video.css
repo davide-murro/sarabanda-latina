@@ -1,6 +1,16 @@
+/* for ads */
+section {
+	min-height: calc(80svh - 50px);
+}
+
 md-list-item {
 	padding: 15px 10px !important;
 }
+
+.video-list-item {
+	padding: 15px 0 !important;
+}
+
 video {
 	max-width: 100%;
 }

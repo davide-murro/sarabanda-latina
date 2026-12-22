@@ -1,92 +1,113 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="utf-8">
-        <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width">
-        <link rel="shortcut icon" href="favicon.ico" type="image/x-icon"/>
-        <title>Sarabanda Latina</title>
 
-        <!-- Angular Material requires Angular.js Libraries -->
-        <script src="lib/angular-1.6.6/angular.min.js"></script>
-        <script src="lib/angular-1.6.6/angular-animate.min.js"></script>
-        <script src="lib/angular-1.6.6/angular-aria.min.js"></script>
-        <script src="lib/angular-1.6.6/angular-messages.min.js"></script>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="initial-scale=1, maximum-scale=1, user-scalable=no, width=device-width">
+    <link rel="shortcut icon" href="favicon.ico" type="image/x-icon" />
+    <title>Sarabanda Latina</title>
 
-        <!-- Angular Material Library -->
-        <script src="lib/angular-material-1.1.5/angular-material.min.js"></script>
-        <link rel="stylesheet" href="lib/angular-material-1.1.5/angular-material.min.css">
+    <!-- Angular Material requires Angular.js Libraries -->
+    <script src="lib/angular-1.6.6/angular.min.js"></script>
+    <script src="lib/angular-1.6.6/angular-animate.min.js"></script>
+    <script src="lib/angular-1.6.6/angular-aria.min.js"></script>
+    <script src="lib/angular-1.6.6/angular-messages.min.js"></script>
 
-        <script src="lib/ngStorage/ngStorage.min.js"></script>
-    </head>
+    <!-- Angular Material Library -->
+    <script src="lib/angular-material-1.1.5/angular-material.min.js"></script>
+    <link rel="stylesheet" href="lib/angular-material-1.1.5/angular-material.min.css">
 
-    <body ng-app="sarabandalatina" ng-controller="start" ng-cloak>
-        
-        <ng-include src="'menu.html'" ng-cloak></ng-include>
-        
-        <!-- inizio contenuto pagina -->
-        <section ng-if="utente" ng-controller="gestione_file" ng-init="select_file()">
-            <md-content>
-                <div id="gestione_utenti" ng-if="utente.admin == 1">
-                    <h3 class="md-headline">Gestione file</h3>
+    <script src="lib/ngStorage/ngStorage.min.js"></script>
+</head>
 
-                    <div layout-padding>
+<body ng-app="sarabandalatina" ng-controller="start" ng-cloak>
 
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th ng-click="sortType = 'id'; sortReverse = !sortReverse">
-                                    	ID
-        								<span class="sortorder" ng-show="sortType === 'id'" ng-class="{reverse: sortReverse}"></span>
-                        			</th>
-                                    <th ng-click="sortType = 'titolo'; sortReverse = !sortReverse">
-                                    	Titolo
-        								<span class="sortorder" ng-show="sortType === 'titolo'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'livello'; sortReverse = !sortReverse">
-                                        Livello
-                                        <span class="sortorder" ng-show="sortType === 'livello'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                    <th ng-click="sortType = 'nome'; sortReverse = !sortReverse">
-                                        File
-                                        <span class="sortorder" ng-show="sortType === 'nome'" ng-class="{reverse: sortReverse}"></span>
-                                    </th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td></td>
-                                    <td><input type="text" ng-model="file_new.titolo"/></td>
-                                    <td><input type="number" ng-model="file_new.livello"/></td>
-                                    <td><input type="file" id="file" name='file' /></td>
-                                    <td><md-button ng-click="insert_file(file_new, 1)">Aggiungi</md-button></td>
-                                </tr>
-                                <tr ng-repeat="file in files | orderBy:sortType:sortReverse">
-                                    <td>{{file.id}}</td>
-                                    <td><input type="text" ng-model="file.titolo"/></td>
-                                    <td><input type="number" ng-model="file.livello"/></td>
-                                    <td>{{file.nome}}</td>
-                                    <td><md-button ng-click="insert_file(file, 2)">Salva</md-button></td>
-                                    <td><md-button ng-click="insert_file(file, 3)">Elimina</md-button></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+    <ng-include src="'menu.html'" ng-cloak></ng-include>
+
+    <!-- inizio contenuto pagina -->
+    <section ng-if="utente" ng-controller="gestione_file" ng-init="select_file()">
+        <md-content layout-padding class="overflow-initial">
+            <div id="gestione_utenti" ng-if="utente.admin == 1">
+                <h3 class="md-headline">Gestione file</h3>
+
+                <div>
+                    <md-input-container class="md-block" flex-gt-sm id="search-container">
+                        <label for="search">Cerca</label>
+                        <input id="search" type="search" ng-model="search" name="search">
+                    </md-input-container>
+
+                    <table>
+                        <thead>
+                            <tr>
+                                <th ng-click="toggleSort('id')">
+                                    ID
+                                    <span class="sortorder" ng-show="isSorted('id')"
+                                        ng-class="{reverse: isReverse('id')}">{{ getSortIndex('id') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('livello')">
+                                    Livello
+                                    <span class="sortorder" ng-show="isSorted('livello')"
+                                        ng-class="{reverse: isReverse('livello')}">{{ getSortIndex('livello') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('numero')">
+                                    Numero
+                                    <span class="sortorder" ng-show="isSorted('numero')"
+                                        ng-class="{reverse: isReverse('numero')}">{{ getSortIndex('numero') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('titolo')">
+                                    Titolo
+                                    <span class="sortorder" ng-show="isSorted('titolo')"
+                                        ng-class="{reverse: isReverse('titolo')}">{{ getSortIndex('titolo') }}</span>
+                                </th>
+                                <th ng-click="toggleSort('nome')">
+                                    File
+                                    <span class="sortorder" ng-show="isSorted('nome')"
+                                        ng-class="{reverse: isReverse('nome')}">{{ getSortIndex('nome') }}</span>
+                                </th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td><input type="number" ng-model="file_new.livello" /></td>
+                                <td><input type="number" ng-model="file_new.numero" /></td>
+                                <td><input type="text" ng-model="file_new.titolo" /></td>
+                                <td><input type="file" id="file" name='file' /></td>
+                                <td><md-button ng-click="insert_file(file_new, 1)">Aggiungi</md-button></td>
+                                <td></td>
+                            </tr>
+                            <tr ng-repeat="file in sortedFiles | filter:search">
+                                <td>{{file.id}}</td>
+                                <td><input type="number" ng-model="file.livello" /></td>
+                                <td><input type="number" ng-model="file.numero" /></td>
+                                <td><input type="text" ng-model="file.titolo" /></td>
+                                <td>{{file.nome}}</td>
+                                <td><md-button ng-click="insert_file(file, 2)">Salva</md-button></td>
+                                <td><md-button ng-click="insert_file(file, 3)">Elimina</md-button></td>
+                            </tr>
+                        </tbody>
+                    </table>
                 </div>
-                
-            </md-content>
-        </section>
+            </div>
 
-        <section ng-if="login_controlla_completed && !utente">
-            <h3 class="md-headline">Sessione scaduta. 
-            <br/><a href="index.html">Effettuare il Login</a></h3>
-        </section>
-        
-        
-        <div id='loader' ng-show="pl_loading">
-            <md-progress-circular md-mode="indeterminate" ></md-progress-circular>
-        </div>
+        </md-content>
+    </section>
 
-    </body>
+    <section ng-if="login_controlla_completed && !utente">
+        <h3 class="md-headline">Sessione scaduta.
+            <br /><a href="index.html">Effettuare il Login</a>
+        </h3>
+    </section>
+
+
+    <div id='loader' ng-show="pl_loading">
+        <md-progress-circular md-mode="indeterminate"></md-progress-circular>
+    </div>
+
+</body>
+
 </html>
 
 <script type="text/javascript" src="config/config.js"></script>

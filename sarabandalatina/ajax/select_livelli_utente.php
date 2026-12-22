@@ -1,5 +1,5 @@
 <?php
-require ("../config/config.php");
+require("../config/config.php");
 
 
 $user = $_SESSION["sarabandalatina_user"];
@@ -15,10 +15,10 @@ $sql = "SELECT DISTINCT livello, COUNT(titolo) as numero_video
 		FROM tabella_file 
 		WHERE livello >= ? AND livello <= ? 
 		GROUP BY livello 
-		ORDER BY livello DESC";
+		ORDER BY id DESC";
 require("query.php");
 
-if(!empty($rows)) {
+if (!empty($rows)) {
 	$response = [];
 	$response["status"] = true;
 	$response["response"] = $rows;
@@ -29,6 +29,6 @@ if(!empty($rows)) {
 }
 
 
-echo json_encode($response);
+echo json_encode($response, JSON_NUMERIC_CHECK);
 
 ?>

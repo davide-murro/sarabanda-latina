@@ -1,3 +1,9 @@
+/* for ads */
+.form  {
+	min-height: 80svh;
+}
+
+
 .login {
     width: 80%;
     max-width: 500px;

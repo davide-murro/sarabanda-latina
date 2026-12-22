@@ -3,9 +3,9 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: localhost
--- Generation Time: Sep 23, 2023 at 01:34 PM
--- Server version: 8.0.26
--- PHP Version: 8.0.22
+-- Generation Time: Dec 22, 2026 at 03:14 PM
+-- Server version: 8.0.45
+-- PHP Version: 8.0.30
 
 SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
 START TRANSACTION;
@@ -20,6 +20,8 @@ SET time_zone = "+00:00";
 --
 -- Database: `my_sarabandalatina`
 --
+CREATE DATABASE IF NOT EXISTS `my_sarabandalatina` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_0900_ai_ci;
+USE `my_sarabandalatina`;
 
 -- --------------------------------------------------------
 
@@ -31,6 +33,7 @@ CREATE TABLE `tabella_file` (
   `id` int NOT NULL,
   `titolo` varchar(100) NOT NULL,
   `livello` int NOT NULL,
+  `numero` int NOT NULL,
   `nome` varchar(255) DEFAULT NULL,
   `tipo` varchar(128) DEFAULT NULL,
   `size` int DEFAULT NULL

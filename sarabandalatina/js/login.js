@@ -1,7 +1,7 @@
 var app = angular.module('sarabandalatina', ['ngMaterial']);
-app.controller("login", function($scope, $http, $mdDialog, $rootScope) {
+app.controller("login", function ($scope, $http, $mdDialog) {
 
-    $scope.invia = function() {
+    $scope.invia = function () {
         $scope.pl_loading = true;
 
         var username = $scope.username;
@@ -9,15 +9,15 @@ app.controller("login", function($scope, $http, $mdDialog, $rootScope) {
         var ricordami = $scope.ricordami;
 
         $http({
-            method : "POST",
-            url : url + 'ajax/login.php',
-            data : {
+            method: "POST",
+            url: url + 'ajax/login.php',
+            data: {
                 username: username,
                 password: password,
                 ricordami: ricordami
             }
         }).then(function success(response) {
-            if(response.data.status) {
+            if (response.data.status) {
                 //$("#username-container").removeClass("md-input-invalid");
                 //$("#password-container").removeClass("md-input-invalid");
 
@@ -25,13 +25,13 @@ app.controller("login", function($scope, $http, $mdDialog, $rootScope) {
             }
             else {
                 $mdDialog.show(
-                $mdDialog.alert()
-                    .parent(angular.element(document.querySelector('#popupContainer')))
-                    .clickOutsideToClose(true)
-                    .title('Attenzione!')
-                    .textContent(response.data.response)
-                    .ariaLabel('Alert Dialog Demo')
-                    .ok('Ok!')
+                    $mdDialog.alert()
+                        .parent(angular.element(document.querySelector('#popupContainer')))
+                        .clickOutsideToClose(true)
+                        .title('Attenzione!')
+                        .textContent(response.data.response)
+                        .ariaLabel('Alert Dialog Demo')
+                        .ok('Ok!')
                 );
 
                 $scope.password = '';
@@ -57,18 +57,18 @@ app.controller("login", function($scope, $http, $mdDialog, $rootScope) {
     }
 
 
-    $scope.remember_me = function() {
+    $scope.remember_me = function () {
         $http({
-            method : "POST",
-            url : url + 'ajax/login_controlla.php'
+            method: "POST",
+            url: url + 'ajax/login_controlla.php'
         }).then(
             function success(response) {
-                if(response.data.status) {
+                if (response.data.status) {
                     window.location = "home.html";
                 }
-            }, 
+            },
             function error(response) {
-                
+
             }
         );
     }

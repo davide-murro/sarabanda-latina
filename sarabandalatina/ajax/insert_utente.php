@@ -1,10 +1,10 @@
 <?php
-require ("../config/config.php");
+require("../config/config.php");
 
 $postdata = file_get_contents("php://input");
 $request = json_decode($postdata);
 $utente = $request->utente;
-if(isset($request->delete)) {
+if (isset($request->delete)) {
 	$delete = $request->delete;
 } else {
 	$delete = false;
@@ -18,8 +18,8 @@ $response["status"] = false;
 $response["response"] = '';
 
 
-if($user["admin"] == 1) {
-	if(!$delete) {
+if ($user["admin"] == 1) {
+	if (!$delete) {
 		$params = [$utente->mail, $utente->password, $utente->livelloinizio, $utente->livellofine, $utente->nome, $utente->cognome, $utente->count_login, $utente->password, $utente->livelloinizio, $utente->livellofine, $utente->nome, $utente->cognome, $utente->count_login];
 		$sql = "INSERT INTO utenti
 			(mail, password, livelloinizio, livellofine, nome, cognome, count_login)
@@ -40,7 +40,6 @@ if($user["admin"] == 1) {
 		$response["status"] = true;
 		$response["response"] = $delete;
 	}
-
 } else {
 	$response["status"] = false;
 	$response["response"] = 'Non sei admin';
